@@ -151,7 +151,8 @@ def test():
     #sixth step: verify remove
     st.remove(20) #cover "else"
     st.remove(15) #cover "if root.left ==None"
-    assert st.isEmpty() is False #cover isEmpty
+    assert st.find(25) == 25 #research 25
+    assert st.isEmpty() == False #cover isEmpty
     
     #seventh step: called multiple times splay()
     st.insert(24)
@@ -161,3 +162,9 @@ def test():
     st.insert(2)
     st.insert(76)
     st.insert(7)
+
+    assert st.findMin() ==2
+    assert st.findMax() ==76
+    for key in [24, 23,46,18, 2, 76, 7, 25]:
+        st.remove(key)
+    assert st.isEmpty()
