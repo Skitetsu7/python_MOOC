@@ -2,7 +2,7 @@ import os
 from math import ceil
 from time import sleep, strftime
 from random import randint, randrange, choice
-from subprocess import run, Popen, PIPE, STDOUT
+from subprocess import run, Popen, PIPE, STDOUT, TimeoutExpired
 
 
 def fuzz(content, factor, ascii_bytes=False):
@@ -73,16 +73,22 @@ def main():
               f'ascii_bytes={ascii_bytes}\n')
 
         if timeout:
-            process = Popen(app, encoding="utf-8", stdout=PIPE, stderr=STDOUT, shell= True) #shell= True parce que windows a un problème avec les espaces et il y a un espaces dans mon fichier
-            sleep(timeout)
-            crashed = process.poll()
-            if crashed is None:
-                process.terminate()
-            elif crashed !=0: #crash si le code est différent de 0
-                n_crashes+=1
-                crash_name =os.path.join(output_dir, f'{strftime("%Y-%m-%d.%H-%M-%S")}.{i}.{file_name}')
+            process = Popen(app, encoding="utf-8", stdout=PIPE, stderr=STDOUT) # on peut rajouter un shell= True dans le cas où windows a un problème avec les espaces et il y a un espaces dans votre fichier
+            try:
+                stdout, _ = process.communicate(timeout=timeout)
+                crashed = process.returncode != 0
+            except TimeoutExpired:
+                process.kill()
+                stdout, _ = process.communicate()
+                crashed = False
+            if crashed:
+                n_crashes += 1
+                crash_name = os.path.join(
+                    output_dir,
+                    f'{strftime("%Y-%m-%d.%H-%M-%S")}.{i}.{file_name}'
+                )
                 os.rename(fuzz_output, crash_name)
-                with open(crash_name+ '.log', 'w') as file:
+                with open(crash_name+ '.log', 'w', encoding='utf-8') as file:
                     file.write(process.stdout)
         else:
             process = run(app, encoding="utf-8", stdout=PIPE, stderr=STDOUT)
