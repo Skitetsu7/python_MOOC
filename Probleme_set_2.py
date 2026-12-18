@@ -83,6 +83,8 @@ def test():
     
     success = x.enqueue(24) # application of the coverage on this condition : "if self.tail == self.max:"
     assert success
+    assert x.full()
+    x.checkRep()
     success = x.enqueue(5) #check the enqueue function when the queue is full, coverage the first return of the function
     assert not success
     dequeue = x.dequeue() #coverage on the dequeue function, except "if self.tail == self.max:" in the function
@@ -91,10 +93,13 @@ def test():
     
     dequeue = x.dequeue() # application of the coverage on this condition : "if self.tail == self.max:"
     assert dequeue == 24
+    x.checkRep()
+
+    empty = x.empty() #verify that the queue is empty after remove the elements
+    assert empty
     
     dequeue = x.dequeue() #verify the condition when we want dequeue an empty queue
     assert dequeue is None
-    empty = x.empty() #verify that the queue is empty after remove the elements
-    assert empty
+    
     x.checkRep() #last check, head and tail include in the queue
 test()
