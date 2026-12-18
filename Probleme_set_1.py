@@ -140,7 +140,8 @@ def test():
   for i in range(20):
       success= q.enqueue(100000) # large value to verify error 1
       assert success == True  # verify that we can queue items until they are full
-
+  assert q.empty() == False
+  
   success = q.enqueue(10)
   assert success == False # verify that it's impossible to add elements when the queue is full
     
@@ -156,6 +157,7 @@ def test():
   assert q.empty() == True  #verify that the queue is empty efter dequeue the only element
   value= q.dequeue()
   assert value is None # verify that the queue who are dequeue is empty
+  assert q.full() == False
   # Calling my test function
 
 
