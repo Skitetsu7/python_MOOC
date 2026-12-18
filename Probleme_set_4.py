@@ -47,6 +47,8 @@ def main():
 
     # Setup
     input_files = os.listdir(input_dir)
+    if not input_files:
+        raise ValueError("the input directory is empty")
     if not os.path.exists(output_dir):
         os.mkdir(output_dir)
 
