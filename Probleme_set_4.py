@@ -1,6 +1,6 @@
 import os
 from math import ceil
-from time import sleep, strftime
+from time import strftime
 from random import randint, randrange, choice
 from subprocess import run, Popen, PIPE, STDOUT, TimeoutExpired
 
@@ -14,7 +14,8 @@ def fuzz(content, factor, ascii_bytes=False):
     :return: fuzzed buffer
     """
     buffer = bytearray(content)
-
+    if len(buffer) ==0:
+        return bytes(buffer)
     n_writes = randint(1, ceil(len(buffer) * factor))
     for i in range(n_writes):
         rand_byte = randint(32, 126) if ascii_bytes else randrange(256)
@@ -89,7 +90,7 @@ def main():
                 )
                 os.rename(fuzz_output, crash_name)
                 with open(crash_name+ '.log', 'w', encoding='utf-8') as file:
-                    file.write(process.stdout)
+                    file.write(stdout or "")
         else:
             process = run(app, encoding="utf-8", stdout=PIPE, stderr=STDOUT)
             crashed = process.returncode  # return the error of the app if it crashed
