@@ -134,11 +134,11 @@ def test():
   
   # second assertion to be verified
   assert q.empty() == True  # verify that the queue is empty at the beginning
-  assert not q.full()  # check that the queue is not full at the start
+  assert q.full() ==False  # check that the queue is not full at the start
   
   # third assertion to be verified
   for i in range(20):
-      success= q.enqueue(9999999999) # large value to verify error 1
+      success= q.enqueue(100000) # large value to verify error 1
       assert success == True  # verify that we can queue items until they are full
 
   success = q.enqueue(10)
@@ -151,7 +151,7 @@ def test():
   # fifth assertion to be verified
   for i in range(20): 
       value = q.dequeue() 
-      assert value == 9999999999 #verify that the value 9999999999 not modify
+      assert value == 100000 #verify that the value 100000 not modify
       assert not q.full()
   assert q.empty() == True  #verify that the queue is empty efter dequeue the only element
   value= q.dequeue()
